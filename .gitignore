@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary code runner files
+tempCodeRunnerFile.py
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Large model weights (exceeds GitHub 100MB limit)
+models/*.pth
+!models/.gitkeep
+
+# Recordings and datasets
+recordings/*.npz
+!recordings/.gitkeep
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.vscode/
+.idea/
+

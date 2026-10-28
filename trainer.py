@@ -149,7 +149,7 @@ def main():
 
     dataloader = DataLoader(
         dataset,
-        batchSize=batchSize,
+        batch_size=batchSize,
         shuffle=False,
         num_workers=2,#important for Windows (0)
         pin_memory=True,
@@ -187,9 +187,7 @@ def main():
         for fileIdx, filePath in enumerate(tqdm(dataset.files, desc="Files", unit="file", ncols=150, leave=False)):
             dataset._load_file(fileIdx)
             T = dataset.fileLengths[fileIdx]
-            for i in tqdm(range(dataset.frameStack - 1, T, batchSize),
-                        desc=f"Frames in file {fileIdx+1}", unit="frame", ncols=150, leave=False):
-
+            for i in tqdm(range(dataset.frameStack - 1, T, batchSize), desc=f"Frames in file {fileIdx+1}", unit="frame", ncols=150, leave=False):
                 batchIndices = range(i, min(i + batchSize, T))
                 framesBatch = []
                 actionsBatch = []
